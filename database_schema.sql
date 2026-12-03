@@ -81,13 +81,12 @@ CREATE TABLE IF NOT EXISTS admin_users (
   UNIQUE KEY uq_admin_users_username (username)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO products (id, name, description, price, image, stock) VALUES
-  (1, 'Cookies', 'Fresh and delicious cookies', 15.00, 'cookies.jpg', 19),
-  (2, 'Sweets and Candies', 'Sweet treats for every occasion', 10.00, 'sweets.jpg', 30),
-  (3, 'Meat Pies', 'Tasty and freshly baked meat pies', 15.00, 'meat-pies.jpg', 20)
-ON DUPLICATE KEY UPDATE
-  name = VALUES(name), description = VALUES(description), price = VALUES(price),
-  image = VALUES(image), stock = VALUES(stock);
+-- Seed only missing products. Re-running this file must not reset stock or overwrite
+-- product edits, customer records, or orders.
+INSERT IGNORE INTO products (id, name, description, price, image, stock) VALUES
+(1, 'Cookies', 'Fresh and delicious cookies', 15.00, 'cookies.jpg', 19),
+(2, 'Sweets and Candies', 'Sweet treats for every occasion', 10.00, 'sweets.jpg', 30),
+(3, 'Meat Pies', 'Tasty and freshly baked meat pies', 15.00, 'meat-pies.jpg', 20);
 
 CREATE TABLE IF NOT EXISTS audit_logs (
   id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,

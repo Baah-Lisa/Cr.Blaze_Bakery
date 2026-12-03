@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php require __DIR__ . '/includes/customer_nav.php'; ?>
 <section class="cart-section">
     <h2>Track Your Order</h2>
-    <p>Enter your order reference and the phone number used at checkout.</p>
+    <p>Enter your order reference and the phone number used for the order.</p>
 
     <?php if ($error): ?>
         <p class="cart-message cart-message-error"><?php echo e($error); ?></p>

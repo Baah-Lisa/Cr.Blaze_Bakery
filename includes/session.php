@@ -1,4 +1,6 @@
 <?php
+ob_start();
+
 if (session_status() === PHP_SESSION_NONE) {
     if (headers_sent()) {
         throw new RuntimeException('The session could not be started because output has already been sent.');
@@ -14,6 +16,5 @@ if (session_status() === PHP_SESSION_NONE) {
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
-
     session_start();
 }

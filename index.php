@@ -55,9 +55,10 @@ $flash_message = get_flash_message();
                 <?php foreach ($products as $product): ?>
                     <?php
                     $image_file = basename((string) ($product['image'] ?? ''));
-                    $image_path = ($image_file !== '' && is_file(__DIR__ . '/images/' . $image_file))
-                        ? 'images/' . $image_file
-                        : 'images/cookies.jpg';
+                    if (!preg_match('/^[A-Za-z0-9._-]+$/', $image_file) || !is_file(__DIR__ . '/images/' . $image_file)) {
+                        $image_file = 'cookies.jpg';
+                    }
+                    $image_path = 'images/' . rawurlencode($image_file);
                     $stock = (int) $product['stock'];
                     ?>
                     <div class="product">
