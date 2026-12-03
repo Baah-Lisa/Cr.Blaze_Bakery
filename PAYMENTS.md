@@ -13,13 +13,7 @@ All requests must use the secret key in an `Authorization: Bearer ...` header. T
 
 ## Required configuration
 
-Set these server environment variables:
-
-```text
-PAYSTACK_SECRET_KEY=sk_test_...
-PAYSTACK_PUBLIC_KEY=pk_test_...
-BLAZE_PUBLIC_URL=https://your-domain.example
-```
+Configure Paystack only through the hosting provider's private server-side environment settings. On Railway, add `PAYSTACK_SECRET_KEY` in the web service's Variables settings. Do not place its value in this document, a committed `.env` file, or the container image. Set `BLAZE_PUBLIC_URL` to the deployed HTTPS origin.
 
 Use test keys during development and live keys only after HTTPS, webhook verification, and production testing are complete.
 

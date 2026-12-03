@@ -11,7 +11,6 @@ Required values:
 - `BLAZE_DB_PASSWORD`
 - `BLAZE_DB_NAME`
 - `BLAZE_DB_PORT` (usually `3306` for MySQL)
-- `BLAZE_DELIVERY_COMMUNITY`
 - `BLAZE_ADMIN_SETUP_TOKEN` (temporary first-admin setup only; remove immediately after use)
 
 The application reads these values in `db.php`.
@@ -27,14 +26,13 @@ Set these web-service variables in Railway:
 - `BLAZE_DB_PASSWORD` = the MySQL service password
 - `BLAZE_DB_NAME` = the MySQL database name
 - `BLAZE_DB_PORT` = the MySQL service port, usually `3306`
-- `BLAZE_DELIVERY_COMMUNITY` = the real delivery community
 - `BLAZE_PUBLIC_URL` = the deployed HTTPS Railway domain
 
 Set the Railway healthcheck path to `/health.php`. The Docker entrypoint maps Apache to Railway's injected `PORT` value.
 
 Attach a persistent Railway volume mounted at `/var/www/html/images` because administrator-uploaded product images must survive redeployments. Keep database backups enabled for the MySQL service.
 
-After the first deployment, import the schema and run migrations stage 3, 4, and 5 against the Railway MySQL service. Do not expose phpMyAdmin publicly.
+After the first deployment, import the schema and run migrations Stage 3 through Stage 8 as applicable against the Railway MySQL service. Do not expose phpMyAdmin publicly. Back up before each migration and do not run a migration twice.
 
 ## 2. Import the database
 
@@ -60,7 +58,7 @@ For production, set a long random `BLAZE_ADMIN_SETUP_TOKEN` server environment v
 
 ## 4. Configure delivery
 
-Set `BLAZE_DELIVERY_COMMUNITY` to the exact community where delivery is offered. Do not leave the example value in production.
+The checkout fixes the town to Nsawam on the server, requires a free-text community and street, and accepts an optional house number. No delivery-community environment variable or approved-community allowlist is used. Because community names are free text, the application cannot independently verify that a physical address is inside Nsawam; staff must verify the delivery location before fulfilling an order. The `.env.example` file is a template and is not loaded automatically.
 
 ## 5. Configure payment
 

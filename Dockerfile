@@ -1,6 +1,9 @@
 FROM php:8.2-apache
 
-RUN docker-php-ext-install mysqli \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libcurl4-openssl-dev libonig-dev \
+    && docker-php-ext-install mysqli mbstring curl \
+    && rm -rf /var/lib/apt/lists/* \
     && a2enmod headers rewrite \
     && printf '%s\n' '<Directory /var/www/html>' '    AllowOverride All' '    Require all granted' '</Directory>' > /etc/apache2/conf-available/bakery.conf \
     && a2enconf bakery

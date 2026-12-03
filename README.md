@@ -17,7 +17,7 @@ A PHP/MySQL bakery ordering application with customer checkout and a protected a
 
 1. Create a MySQL database named `blaze_bakery`.
 2. Import the existing schema.
-3. Run `database_migration_stage3.sql`, `database_migration_stage4.sql`, and `database_migration_stage5.sql` once.
+3. Run migrations Stage 3 through Stage 8 once on an existing installation.
 4. Configure the `BLAZE_*` values from `.env.example` in the PHP/Apache environment.
 5. Open `admin/create_admin.php` locally to create the first administrator.
 
