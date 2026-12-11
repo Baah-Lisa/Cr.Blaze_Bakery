@@ -175,7 +175,7 @@ try {
     $idempotency_key = (string) $_SESSION['checkout_key'];
     mysqli_stmt_bind_param(
         $order_stmt,
-        'sisssssssssdsss',
+        'sissssssssdssss',
         $order_reference,
         $customer_id,
         $full_name,
