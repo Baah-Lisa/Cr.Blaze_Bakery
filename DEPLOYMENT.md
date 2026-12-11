@@ -32,7 +32,7 @@ Set the Railway healthcheck path to `/health.php`. The Docker entrypoint maps Ap
 
 Attach a persistent Railway volume mounted at `/var/www/html/images` because administrator-uploaded product images must survive redeployments. Keep database backups enabled for the MySQL service.
 
-After the first deployment, import the schema and run migrations Stage 3 through Stage 8 as applicable against the Railway MySQL service. Do not expose phpMyAdmin publicly. Back up before each migration and do not run a migration twice.
+After the first deployment, import the schema and run migrations Stage 3 through Stage 9 as applicable against the Railway MySQL service. Do not expose phpMyAdmin publicly. Back up before each migration and do not run a migration twice.
 
 ## 2. Import the database
 
@@ -41,8 +41,12 @@ After the first deployment, import the schema and run migrations Stage 3 through
 3. Run `database_migration_stage3.sql` once.
 4. Run `database_migration_stage4.sql` once.
 5. Run `database_migration_stage5.sql` once.
-6. Confirm that `orders` contains the payment and reference columns.
-7. Confirm that the `admin_users` table exists.
+6. Run `database_migration_stage6.sql` once.
+7. Run `database_migration_stage7.sql` once.
+8. Run `database_migration_stage8.sql` once.
+9. Run `database_migration_stage9.sql` once.
+10. Confirm that `orders` contains the payment and reference columns.
+11. Confirm that the `admin_users` table exists.
 
 Back up the database before every migration. The migrations do not drop existing tables.
 
